@@ -1,0 +1,18 @@
+const fs = require('fs');
+let code = fs.readFileSync('app/page.tsx', 'utf8');
+const lines = code.split('\n');
+const newLines = [];
+let skip = false;
+for (let i = 0; i < lines.length; i++) {
+  if (lines[i].includes('// Compatibility Checker State')) {
+    skip = true;
+  }
+  if (lines[i].includes('// Filter posts')) {
+    skip = false;
+  }
+  
+  if (!skip) {
+    newLines.push(lines[i]);
+  }
+}
+fs.writeFileSync('app/page.tsx', newLines.join('\n'));

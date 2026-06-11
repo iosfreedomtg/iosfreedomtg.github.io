@@ -1,0 +1,22 @@
+const fs = require('fs');
+let code = fs.readFileSync('app/page.tsx', 'utf8');
+const lines = code.split('\n');
+const newLines = [];
+let skip = false;
+for (let i = 0; i < lines.length; i++) {
+  if (lines[i].includes('{/* T-3: JAILBREAK COMPATIBILITY CHECKER */}')) {
+    skip = true;
+  }
+  if (lines[i].includes('{/* T-5: USER ACCOUNT / PROFILE TAB (Supabase Integration) */}')) {
+    skip = false;
+  }
+  
+  if (!skip) {
+    // clean up duplicate font styles or colors
+    let line = lines[i];
+    line = line.replace(/text-white text-black/g, 'text-black');
+    line = line.replace(/bg-white hover:bg-zinc-200 text-white/g, 'bg-white hover:bg-zinc-200 text-black');
+    newLines.push(line);
+  }
+}
+fs.writeFileSync('app/page.tsx', newLines.join('\n'));
